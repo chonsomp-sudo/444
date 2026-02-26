@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker Text Animation</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Courier New', monospace;
+        color: #00ff00;
+        overflow: hidden;
+        text-shadow: 0 0 5px #00ff00, 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+
+    body::before {
+        content: "010101101001010101101010101101010101101011010101010101101010110101010110101010110101010110101101010100101011010101010110";
+        position: absolute;
+        top: -50%;
+        width: 100%;
+        height: 200%;
+        color: rgba(0, 255, 0, 0.05);
+        font-size: 20px;
+        line-height: 24px;
+        word-break: break-all;
+        animation: matrix 15s linear infinite;
+        z-index: -1;
+    }
+
+    @keyframes matrix {
+        from { transform: translateY(0%); }
+        to { transform: translateY(-50%); }
+    }
+
+    .container {
+        position: relative;
+        text-align: center;
+        z-index: 1;
+        width: 90%;
+    }
+
+    .typing-wrapper {
+        display: inline-block;
+    }
+
+    .typing {
+        font-size: clamp(24px, 5vw, 60px);
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 4px solid #00ff00;
+        width: 0;
+        line-height: 1.2;
+        text-align: left;
+        animation: typing 3.5s steps(35, end) forwards,
+                   blink 0.7s step-end infinite;
+    }
+
+    .skill {
+        font-size: clamp(16px, 3vw, 40px);
+        margin-top: 30px;
+        opacity: 0;
+        color: rgba(0, 255, 0, 0.8);
+        animation: fadeIn 2s ease-out forwards;
+        animation-delay: 3.8s;
+    }
+
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="typing-wrapper">
+        <div class="typing">
+            ชื่อ-สกุล : นายธาวิน ลาภสมบัติศิริ
+        </div>
+    </div>
+
+    <div class="skill">
+        Soft Skill : การทำงานเป็นทีม ภาษาอังกฤษ ประกอบสิ่งของ
+    </div>
+</div>
+
+</body>
+</html>
